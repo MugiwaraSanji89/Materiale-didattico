@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#c84954" />
+    <title>Dies Latini — Calendario dell'Avvento</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Dies Latini, torna all'inizio">
+          <span class="brand-mark">DL</span>
+          <span>dies latini</span>
+        </a>
+        <button class="explore-switch" id="exploreSwitch" type="button" aria-pressed="false">
+          <span class="switch-dot" aria-hidden="true"></span>
+          Esplora tutto
+        </button>
+      </header>
+
+      <section class="hero" id="top" aria-labelledby="mainTitle">
+        <div class="hanging-stars" aria-hidden="true">
+          <span class="star star-a">✦</span><span class="star star-b">✶</span><span class="star star-c">✦</span>
+        </div>
+        <p class="eyebrow">CALENDARIO DELL'AVVENTO · MMXXVI</p>
+        <h1 id="mainTitle">Un piccolo dono<br />di <em>latino</em>, ogni giorno.</h1>
+        <p class="intro">Apri una casella, incontra una forma e falla tua. Ventiquattro giorni fra declinazioni, coniugazioni e un po' di meraviglia.</p>
+        <div class="today-pill" id="todayPill">
+          <span class="pulse" aria-hidden="true"></span>
+          Oggi è il <strong>1 dicembre</strong> · inizia da qui
+        </div>
+        <div class="garland" aria-hidden="true">
+          <i></i><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i>
+        </div>
+      </section>
+
+      <section class="calendar-section" aria-labelledby="calendarTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">DICEMBRE</p>
+            <h2 id="calendarTitle">Scegli la tua casella</h2>
+          </div>
+          <p class="progress" aria-live="polite"><span id="completedCount">0</span> / 24 scoperte</p>
+        </div>
+        <div class="calendar-grid" id="calendarGrid" aria-label="Calendario dell'avvento"></div>
+      </section>
+
+      <aside class="footer-note">
+        <span class="snowflake" aria-hidden="true">✳</span>
+        <p><strong>Un consiglio:</strong> prova a rispondere a voce prima di controllare. Il latino si impara anche con l'orecchio.</p>
+      </aside>
+    </main>
+
+    <dialog class="challenge-dialog" id="challengeDialog" aria-labelledby="dialogTitle">
+      <button class="close-dialog" id="closeDialog" type="button" aria-label="Chiudi">×</button>
+      <div class="dialog-ribbon"><span id="dialogDay">1</span> DICEMBRE</div>
+      <div class="dialog-type" id="dialogType">DECLINAZIONE</div>
+      <h2 id="dialogTitle">La sfida del giorno</h2>
+      <p class="latin-word" id="latinWord"></p>
+      <p class="prompt" id="challengePrompt"></p>
+      <form id="answerForm" novalidate>
+        <label class="sr-only" for="answerInput">La tua risposta</label>
+        <input id="answerInput" autocomplete="off" spellcheck="false" placeholder="Scrivi qui la forma corretta" />
+        <button class="answer-button" type="submit">Verifica <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="feedback" id="feedback" role="status"></p>
+      <div class="answer-card" id="answerCard" hidden>
+        <p class="answer-label">SOLUZIONE</p>
+        <p class="solution" id="solution"></p>
+        <p class="explanation" id="explanation"></p>
+      </div>
+      <div class="dialog-actions">
+        <button class="text-button" id="revealButton" type="button">Mostra la soluzione</button>
+        <button class="next-button" id="nextButton" type="button">Prossima casella <span aria-hidden="true">→</span></button>
+      </div>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
